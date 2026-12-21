@@ -1,0 +1,13 @@
+name: twohand_server
+description: "The press runs only while both buttons are held and were pressed within 0.5 s of each other, judged by the press controller; a button held down in advance does not count, and letting go of either stops it."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  mcp_server: ^3.0.0
+
+dev_dependencies:
+  lints: ^3.0.0

@@ -1,0 +1,41 @@
+{
+  "type": "page",
+  "title": "Press 1",
+  "version": "1.0.0",
+  "state": { "initial": { "notice": "", "p": { "press": "waiting for the controller", "running": false, "buttons": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "shop://press-1", "binding": "p" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "KESTREL METALWORKS · PRESS 1 · TWO-HAND CONTROL",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{p.press}}",
+          "style": { "fontSize": 32, "fontWeight": "bold", "color": "{{p.running ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{p.buttons}}", "style": { "fontSize": 16, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Stand-in: left held down",
+            "onTap": { "type": "tool", "tool": "press.hands", "params": { "actions": ["left down"] } } },
+          { "type": "button", "label": "Stand-in: right pressed",
+            "onTap": { "type": "tool", "tool": "press.hands", "params": { "actions": ["right down"] } } },
+          { "type": "button", "label": "Stand-in: both released",
+            "onTap": { "type": "tool", "tool": "press.hands", "params": { "actions": ["left up", "right up"] } } }
+        ] },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Stand-in: both pressed together",
+            "onTap": { "type": "tool", "tool": "press.hands", "params": { "actions": ["left down", "right down"] } } },
+          { "type": "button", "label": "Stand-in: right released",
+            "onTap": { "type": "tool", "tool": "press.hands", "params": { "actions": ["right up"] } } }
+        ] },
+        { "type": "text", "text": "{{notice}}", "style": { "fontSize": 15, "color": "#b45309" } },
+        { "type": "box", "width": 560,
+          "child": { "type": "list", "items": "{{p.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "Both buttons within 0.5 s, held · letting go of either stops · decided by the press controller",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{p.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}
